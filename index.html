@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUAF Mutolaa — Support</title>
+  <meta name="description" content="KUAF Mutolaa ilovasi uchun yordam va qo'llab-quvvatlash sahifasi." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1a2235;
+      --muted: #5b6b85;
+      --primary: #2563eb;
+      --primary-soft: #e8f0ff;
+      --border: #e6ebf2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 18px 60px; }
+    header { text-align: center; padding: 28px 0 10px; }
+    .logo {
+      width: 76px; height: 76px; border-radius: 18px;
+      background: var(--primary); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 34px; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 { font-size: 24px; margin: 6px 0 2px; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .langbar { display: flex; gap: 8px; justify-content: center; margin: 18px 0 6px; }
+    .langbar button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 16px; border-radius: 999px; cursor: pointer; font-size: 14px;
+    }
+    .langbar button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; margin-top: 16px;
+    }
+    .card h2 { font-size: 17px; margin: 0 0 12px; }
+    .contact-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+    .contact-row .ic {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--primary-soft);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    a { color: var(--primary); text-decoration: none; word-break: break-all; }
+    a:hover { text-decoration: underline; }
+    details { border-top: 1px solid var(--border); padding: 12px 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸ "; color: var(--primary); }
+    details[open] summary::before { content: "▾ "; }
+    details p { color: var(--muted); margin: 8px 0 2px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">KM</div>
+      <h1>KUAF Mutolaa</h1>
+      <p class="subtitle" data-i18n="tagline"></p>
+    </header>
+
+    <div class="langbar">
+      <button data-lang="uz" class="active" onclick="setLang('uz')">O'zbekcha</button>
+      <button data-lang="ru" onclick="setLang('ru')">Русский</button>
+      <button data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- Contact -->
+    <div class="card">
+      <h2 data-i18n="contactTitle"></h2>
+      <div class="contact-row">
+        <span class="ic">✉️</span>
+        <div>
+          <div data-i18n="emailLabel"></div>
+          <a href="mailto:ijobs.team@gmail.com">ijobs.team@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="ic">💬</span>
+        <div>
+          <div data-i18n="telegramLabel"></div>
+          <a href="https://t.me/ijobs_support" target="_blank" rel="noopener">t.me/ijobs_support</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="ic">🌐</span>
+        <div>
+          <div data-i18n="websiteLabel"></div>
+          <a href="https://lib.kuaf.uz" target="_blank" rel="noopener">lib.kuaf.uz</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="card">
+      <h2 data-i18n="faqTitle"></h2>
+      <details open>
+        <summary data-i18n="q1"></summary>
+        <p data-i18n="a1"></p>
+      </details>
+      <details>
+        <summary data-i18n="q2"></summary>
+        <p data-i18n="a2"></p>
+      </details>
+      <details>
+        <summary data-i18n="q3"></summary>
+        <p data-i18n="a3"></p>
+      </details>
+      <details>
+        <summary data-i18n="q4"></summary>
+        <p data-i18n="a4"></p>
+      </details>
+      <details>
+        <summary data-i18n="q5"></summary>
+        <p data-i18n="a5"></p>
+      </details>
+    </div>
+
+    <footer>
+      <p>© <span id="year"></span> KUAF Mutolaa · IJobs Group</p>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      uz: {
+        tagline: "Yordam va qo'llab-quvvatlash markazi",
+        contactTitle: "Biz bilan bog'lanish",
+        emailLabel: "Elektron pochta (asosiy)",
+        telegramLabel: "Telegram (qo'shimcha)",
+        websiteLabel: "Veb-sayt",
+        faqTitle: "Tez-tez beriladigan savollar",
+        q1: "KUAF Mutolaa nima?",
+        a1: "KUAF Mutolaa — Qo'qon universiteti kutubxonasi uchun elektron ilova. Unda kitoblar, audiokitoblar va PDF adabiyotlarni o'qish va tinglash mumkin.",
+        q2: "Ilovaga qanday kiraman?",
+        a2: "Hemis ID va parolingiz orqali, yoki Google/Apple hisobingiz bilan tizimga kirishingiz mumkin.",
+        q3: "Hisobimni qanday o'chiraman?",
+        a3: "Ilovada: Profil → Hisobni o'chirish tugmasini bosing va tasdiqlang. Barcha ma'lumotlaringiz butunlay o'chiriladi.",
+        q4: "Parolimni unutdim, nima qilay?",
+        a4: "Hemis tizimidagi parol universitet hisobingizga bog'liq. Parolni tiklash uchun universitet Hemis tizimiga murojaat qiling yoki bizga email yozing.",
+        q5: "Texnik muammo yoki taklif bo'lsa?",
+        a5: "Yuqoridagi email manzilga yozing — imkon qadar tez javob beramiz."
+      },
+      ru: {
+        tagline: "Центр помощи и поддержки",
+        contactTitle: "Связаться с нами",
+        emailLabel: "Электронная почта (основной)",
+        telegramLabel: "Telegram (дополнительно)",
+        websiteLabel: "Веб-сайт",
+        faqTitle: "Часто задаваемые вопросы",
+        q1: "Что такое KUAF Mutolaa?",
+        a1: "KUAF Mutolaa — электронное приложение библиотеки Кокандского университета. В нём можно читать и слушать книги, аудиокниги и PDF-литературу.",
+        q2: "Как войти в приложение?",
+        a2: "Вы можете войти с помощью Hemis ID и пароля, либо через аккаунт Google или Apple.",
+        q3: "Как удалить мой аккаунт?",
+        a3: "В приложении: Профиль → нажмите «Удалить аккаунт» и подтвердите. Все ваши данные будут безвозвратно удалены.",
+        q4: "Я забыл пароль, что делать?",
+        a4: "Пароль Hemis связан с вашим университетским аккаунтом. Для сброса обратитесь в систему Hemis университета или напишите нам на email.",
+        q5: "Есть техническая проблема или предложение?",
+        a5: "Напишите на email выше — мы ответим как можно скорее."
+      },
+      en: {
+        tagline: "Help & Support Center",
+        contactTitle: "Contact us",
+        emailLabel: "Email (primary)",
+        telegramLabel: "Telegram (additional)",
+        websiteLabel: "Website",
+        faqTitle: "Frequently Asked Questions",
+        q1: "What is KUAF Mutolaa?",
+        a1: "KUAF Mutolaa is the digital library app of Kokand University. You can read and listen to books, audiobooks, and PDF literature.",
+        q2: "How do I sign in?",
+        a2: "You can sign in with your Hemis ID and password, or with your Google or Apple account.",
+        q3: "How do I delete my account?",
+        a3: "In the app: Profile → tap “Delete account” and confirm. All your data will be permanently deleted.",
+        q4: "I forgot my password, what should I do?",
+        a4: "The Hemis password is tied to your university account. To reset it, contact the university Hemis system or email us.",
+        q5: "Have a technical issue or suggestion?",
+        a5: "Email us at the address above — we'll respond as soon as possible."
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".langbar button").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // Brauzer tiliga qarab boshlang'ich til
+    var nav = (navigator.language || "uz").slice(0, 2);
+    setLang(["uz", "ru", "en"].includes(nav) ? nav : "uz");
+  </script>
+</body>
+</html>
